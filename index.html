@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>ZacCode tech — Sites, aplicativos e jogos</title>
+<meta name="description" content="ZacCode tech: sites, aplicativos e jogos construídos com movimento, imagem real e acabamento de produto.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --bg:#0b0b10; --bg2:#121218; --ink:#f5f1ea; --muted:#a49e94;
+  --amber:#ff9000; --amber2:#ffb347; --line:rgba(245,241,234,.12);
+  --glass:rgba(255,255,255,.06); --radius:28px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:'Sora',sans-serif;font-weight:300;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--amber);color:#14100a}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:.95}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+
+/* ---------- skeleton screen (aprendizado: skeleton em vez de spinner) ---------- */
+#skeleton{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:22px;padding:0 6vw;transition:opacity .7s ease,visibility .7s}
+#skeleton.done{opacity:0;visibility:hidden}
+.sk{border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.05) 40%,rgba(255,144,0,.16) 50%,rgba(255,255,255,.05) 60%);background-size:200% 100%;animation:shimmer 1.2s infinite linear}
+.sk-nav{width:280px;height:44px;border-radius:999px}
+.sk-title{width:min(720px,80vw);height:clamp(56px,10vw,120px)}
+.sk-line{width:min(420px,60vw);height:20px}
+.sk-btn{width:190px;height:52px;border-radius:999px}
+@keyframes shimmer{to{background-position:-200% 0}}
+#curtain{position:fixed;inset:0;z-index:190;background:linear-gradient(160deg,#1a1206,#0b0b10 60%);transform:translateY(0);pointer-events:none}
+
+/* ---------- atmosfera: aurora + grain ---------- */
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:
+  radial-gradient(38% 30% at 78% 12%,rgba(255,144,0,.20),transparent 70%),
+  radial-gradient(30% 26% at 12% 82%,rgba(255,90,0,.12),transparent 70%),
+  radial-gradient(24% 20% at 55% 55%,rgba(255,179,71,.07),transparent 70%);
+  filter:blur(30px);animation:auroraMove 16s ease-in-out infinite alternate}
+@keyframes auroraMove{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
+#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;z-index:1}
+
+/* ---------- nav glass ---------- */
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:26px;padding:12px 22px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+nav .logo{font-family:'Space Grotesk';font-weight:700;letter-spacing:.02em}
+nav .logo b{color:var(--amber)}
+nav a.link{font-size:.86rem;color:var(--muted);transition:color .25s}
+nav a.link:hover{color:var(--ink)}
+@media(max-width:640px){nav{gap:16px;padding:10px 16px}nav a.link{display:none}nav a.link.keep{display:block}}
+
+/* ---------- botões: magnético + ripple ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-family:'Space Grotesk';font-weight:600;font-size:.98rem;overflow:hidden;will-change:transform;transition:box-shadow .3s}
+.btn-solid{background:linear-gradient(120deg,var(--amber),#ff6a00);color:#171006;box-shadow:0 12px 34px rgba(255,120,0,.28)}
+.btn-solid:hover{box-shadow:0 18px 44px rgba(255,120,0,.42)}
+.btn-ghost{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px)}
+.btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 90px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:4vw;align-items:center}
+.eyebrow{font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--amber2);margin-bottom:26px}
+.hero h1{font-size:clamp(3.4rem,9.5vw,8.2rem);text-transform:uppercase}
+.hero h1 .mask{display:block;overflow:hidden}
+.hero h1 .word{display:inline-block;transform:translateY(110%)}
+.hero h1 .amber{background:linear-gradient(100deg,var(--amber2),var(--amber) 55%,#ff5e00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin:30px 0 38px;font-size:clamp(1.02rem,1.6vw,1.22rem);color:var(--muted);max-width:30rem;line-height:1.65}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+.hero-media{position:relative;perspective:1200px}
+.hero-media .phone{width:100%;height:min(70vh,620px);object-fit:cover;object-position:center 62%;border-radius:36px;box-shadow:0 50px 110px rgba(0,0,0,.65),0 0 90px rgba(255,120,0,.18);transform-style:preserve-3d;will-change:transform}
+.hero-media .chip{position:absolute;left:-34px;bottom:44px;padding:16px 20px;border-radius:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}
+.hero-media .chip strong{font-family:'Space Grotesk';font-size:1.3rem;display:block}
+.hero-media .chip span{font-size:.8rem;color:var(--muted)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-media{max-width:420px;margin:10px auto 0}.hero-media .chip{left:10px}}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;background:rgba(255,255,255,.02)}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:marq 26s linear infinite;font-family:'Space Grotesk';font-weight:600;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.marquee-track b{color:var(--amber)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- jornada scroll-driven (free fall: avança + luz muda) ---------- */
+.jornada{position:relative}
+.jornada-pin{min-height:100svh;display:flex;align-items:center;padding:110px 0;overflow:hidden}
+.jornada .luz{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 70% 30%,rgba(255,179,71,.34),transparent 70%);opacity:0}
+.jornada-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;position:relative}
+.jornada h2{font-size:clamp(2.6rem,6vw,5rem);text-transform:uppercase;margin-bottom:22px}
+.capitulos{position:relative;min-height:150px}
+.capitulo{position:absolute;inset:0;opacity:0;transform:translateY(26px)}
+.capitulo h3{font-size:1.7rem;margin-bottom:10px;color:var(--amber2)}
+.capitulo p{color:var(--muted);line-height:1.65;max-width:26rem}
+.progresso{margin-top:38px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.progresso i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--amber2),#ff5e00);transform-origin:left;transform:scaleX(0)}
+.jornada-media{position:relative;perspective:1200px}
+.jornada-media img{width:100%;height:min(66vh,580px);object-fit:cover;object-position:center 62%;border-radius:32px;box-shadow:0 44px 100px rgba(0,0,0,.6);will-change:transform}
+@media(max-width:860px){.jornada-grid{grid-template-columns:1fr}.jornada-media{max-width:400px}}
+
+/* ---------- frentes: card stack só com CSS (sticky) + liquid glass ---------- */
+.frentes{padding:130px 0 60px}
+.frentes h2,.processo h2{font-size:clamp(2.6rem,6vw,5rem);text-transform:uppercase;margin-bottom:18px}
+.frentes .sub,.processo .sub{color:var(--muted);max-width:32rem;line-height:1.65;margin-bottom:64px}
+.stack{display:flex;flex-direction:column;gap:34px}
+.stack-card{position:sticky;top:104px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--bg2);transform-origin:center top;will-change:transform}
+.stack-card .foto{height:min(56vh,520px);overflow:hidden}
+.stack-card .foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.stack-card:hover .foto img{transform:scale(1.06)}
+.liquid{position:absolute;left:26px;bottom:26px;max-width:min(480px,86%);padding:24px 28px;border-radius:24px;
+  background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,144,0,.14));
+  border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -14px 28px rgba(255,144,0,.10),0 24px 50px rgba(0,0,0,.45)}
+.liquid h3{font-size:clamp(1.7rem,3.4vw,2.5rem);text-transform:uppercase;margin-bottom:8px}
+.liquid p{color:#e9e2d6;line-height:1.6;font-size:.98rem}
+.stack-card .num{position:absolute;top:22px;right:26px;font-family:'Space Grotesk';font-weight:700;font-size:1rem;padding:8px 16px;border-radius:999px;background:rgba(10,10,14,.45);border:1px solid var(--line);backdrop-filter:blur(10px)}
+
+/* ---------- processo: stagger + scramble ---------- */
+.processo{padding:130px 0}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.passo{padding:34px 28px;border-radius:24px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .45s}
+.passo:hover{transform:translateY(-8px);border-color:rgba(255,144,0,.5)}
+.passo .n{font-family:'Space Grotesk';font-weight:700;color:var(--amber);font-size:.95rem;letter-spacing:.2em}
+.passo h3{font-size:1.35rem;margin:16px 0 10px}
+.passo p{color:var(--muted);line-height:1.6;font-size:.94rem}
+@media(max-width:960px){.passos{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.passos{grid-template-columns:1fr}}
+
+/* ---------- projetos: linhas com hover ---------- */
+.projetos{padding:40px 0 130px}
+.projetos h2{font-size:clamp(2.6rem,6vw,5rem);text-transform:uppercase;margin-bottom:56px}
+.linha{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:28px;padding:30px 10px;border-top:1px solid var(--line);transition:background .35s,padding-left .35s}
+.linha:last-child{border-bottom:1px solid var(--line)}
+.linha:hover{background:rgba(255,144,0,.05);padding-left:26px}
+.linha h3{font-size:clamp(1.5rem,3.6vw,2.4rem)}
+.linha .tipo{color:var(--muted);font-size:.9rem;letter-spacing:.12em;text-transform:uppercase}
+.linha .seta{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .4s cubic-bezier(.16,1,.3,1),background .4s}
+.linha:hover .seta{transform:rotate(-38deg);background:var(--amber);color:#171006}
+@media(max-width:640px){.linha{grid-template-columns:1fr auto}.linha .tipo{display:none}}
+
+/* ---------- footer assinatura ---------- */
+footer{position:relative;padding:120px 0 46px;border-top:1px solid var(--line);overflow:hidden}
+footer .cta{text-align:center;margin-bottom:90px}
+footer .cta h2{font-size:clamp(2.8rem,7vw,6rem);text-transform:uppercase;margin-bottom:34px}
+.wordmark{font-family:'Space Grotesk';font-weight:700;text-transform:uppercase;text-align:center;line-height:.85;font-size:clamp(3.6rem,14.5vw,13.5rem);letter-spacing:-.01em;
+  background:linear-gradient(180deg,rgba(245,241,234,.92),rgba(245,241,234,.08));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.foot-meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:44px;color:var(--muted);font-size:.86rem}
+.reveal{opacity:0;transform:translateY(44px)}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track,.aurora,.sk{animation:none}
+  .reveal,.hero h1 .word{opacity:1;transform:none}
+  #skeleton,#curtain{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="skeleton" aria-hidden="true">
+  <div class="sk sk-nav"></div>
+  <div class="sk sk-title"></div>
+  <div class="sk sk-line"></div>
+  <div class="sk sk-btn"></div>
+</div>
+<div id="curtain" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav>
+  <a class="logo" href="#topo">ZAC<b>CODE</b></a>
+  <a class="link" href="#jornada">Jornada</a>
+  <a class="link" href="#frentes">Frentes</a>
+  <a class="link" href="#processo">Processo</a>
+  <a class="link keep" href="#contato">Contato</a>
+</nav>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">ZacCode tech</p>
+        <h1>
+          <span class="mask"><span class="word">Sites.</span></span>
+          <span class="mask"><span class="word">Aplicativos.</span></span>
+          <span class="mask"><span class="word amber">Jogos.</span></span>
+        </h1>
+        <p class="lead">Produto digital com movimento, imagem real e acabamento de quem constrói, testa e joga o que entrega.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-solid magnetic" href="#frentes">Ver as frentes</a>
+          <a class="btn btn-ghost magnetic" href="#contato">Falar comigo</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img class="phone tilt" src="assets/hero-celular.webp" alt="Smartphone premium flutuando com trilhas de luz âmbar na tela" width="1408" height="1760">
+        <div class="chip"><strong>3 frentes</strong><span>um padrão de acabamento</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Sites que vendem</span><b>·</b><span>Apps publicados</span><b>·</b><span>Jogos jogáveis</span><b>·</b><span>Imagem real</span><b>·</b><span>Movimento com propósito</span><b>·</b>
+    </div>
+  </div>
+
+  <!-- JORNADA: scroll-driven storytelling -->
+  <section class="jornada" id="jornada">
+    <div class="jornada-pin">
+      <div class="luz" id="jornadaLuz" aria-hidden="true"></div>
+      <div class="wrap jornada-grid">
+        <div>
+          <h2>A jornada</h2>
+          <div class="capitulos">
+            <article class="capitulo">
+              <h3>Começa na tela</h3>
+              <p>Site que nasce do negócio real: foto de verdade, título limpo e a primeira dobra dizendo tudo em segundos.</p>
+            </article>
+            <article class="capitulo">
+              <h3>Ganha o bolso</h3>
+              <p>Aplicativo publicado e usado de verdade, com placar ao vivo, sorteio e rodízio funcionando na quadra.</p>
+            </article>
+            <article class="capitulo">
+              <h3>Vira jogo</h3>
+              <p>Arena, kart e tiro no mesmo universo, com personagens próprios e controle pensado para sofá e celular.</p>
+            </article>
+          </div>
+          <div class="progresso"><i id="jornadaBarra"></i></div>
+        </div>
+        <div class="jornada-media">
+          <img id="jornadaImg" src="assets/hero-celular.webp" alt="Smartphone avançando conforme a página rola" width="1408" height="1760">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRENTES: card stack CSS + liquid glass -->
+  <section class="frentes" id="frentes">
+    <div class="wrap">
+      <h2 class="reveal">Três frentes</h2>
+      <p class="sub reveal">Cada frente com a mesma régua: imagem real no centro, movimento calibrado e nada enchendo a tela.</p>
+      <div class="stack">
+        <article class="stack-card">
+          <span class="num">01</span>
+          <div class="foto"><img src="assets/frente-sites.webp" alt="Notebook com site elegante brilhando em ambiente escuro" width="1792" height="1344"></div>
+          <div class="liquid"><h3>Sites</h3><p>Loja, cardápio e portfólio que o cliente reconhece como dele, com foto real e rolagem que conta a história.</p></div>
+        </article>
+        <article class="stack-card">
+          <span class="num">02</span>
+          <div class="foto"><img src="assets/frente-apps.webp" alt="Dois smartphones com aplicativo de placar de vôlei" width="1408" height="1760"></div>
+          <div class="liquid"><h3>Aplicativos</h3><p>Android publicado na loja, tempo real e interface que responde no toque, sem travar no meio do jogo.</p></div>
+        </article>
+        <article class="stack-card">
+          <span class="num">03</span>
+          <div class="foto"><img src="assets/frente-jogos.webp" alt="Controle de videogame branco com luz âmbar ao fundo" width="1792" height="1344"></div>
+          <div class="liquid"><h3>Jogos</h3><p>Personagens próprios, poderes com leitura clara e partida que começa rápido no PC e no celular.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO: stagger + scramble -->
+  <section class="processo" id="processo">
+    <div class="wrap">
+      <h2 class="scramble" data-text="O processo">O processo</h2>
+      <p class="sub reveal">Quatro passos, sem atalho: é assim que cada entrega sai pronta para usar, não só bonita na foto.</p>
+      <div class="passos">
+        <article class="passo"><span class="n">01</span><h3>Olhar real</h3><p>Começa do material de verdade do cliente: perfil, fotos, cardápio e o jeito dele falar.</p></article>
+        <article class="passo"><span class="n">02</span><h3>Imagem primeiro</h3><p>Produto e pessoa entram como imagem real gerada e recortada, nunca desenho fingindo objeto.</p></article>
+        <article class="passo"><span class="n">03</span><h3>Movimento nomeado</h3><p>Antecipação, cascata e assentamento aplicados pelo nome, cada efeito servindo à leitura.</p></article>
+        <article class="passo"><span class="n">04</span><h3>QA jogado</h3><p>Usar como cliente até o fim da página, no computador e no celular, antes de chamar de pronto.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section class="projetos">
+    <div class="wrap">
+      <h2 class="reveal">Em campo</h2>
+      <a class="linha reveal" href="#contato"><h3>ZacVôlei</h3><span class="tipo">Aplicativo</span><span class="seta" aria-hidden="true">→</span></a>
+      <a class="linha reveal" href="#contato"><h3>Kart &amp; Fighters</h3><span class="tipo">Jogo</span><span class="seta" aria-hidden="true">→</span></a>
+      <a class="linha reveal" href="#contato"><h3>ZACMOTION</h3><span class="tipo">Biblioteca de efeitos</span><span class="seta" aria-hidden="true">→</span></a>
+      <a class="linha reveal" href="#contato"><h3>Sites de cliente</h3><span class="tipo">Web</span><span class="seta" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <footer id="contato">
+    <div class="wrap">
+      <div class="cta">
+        <h2 class="reveal">Vamos construir?</h2>
+        <a class="btn btn-solid magnetic reveal" href="https://www.instagram.com/zac_code" target="_blank" rel="noopener">@zac_code no Instagram</a>
+      </div>
+      <div class="wordmark" aria-hidden="true">ZacCode</div>
+      <div class="foot-meta">
+        <span>ZacCode tech — Nova Iguaçu, RJ</span>
+        <span>Sites · Aplicativos · Jogos</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script src="assets/lenis.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var skeleton = document.getElementById("skeleton");
+  var curtain = document.getElementById("curtain");
+
+  /* marquee: duplica a trilha para loop perfeito */
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* ripple nos botões */
+  document.querySelectorAll(".btn").forEach(function(btn){
+    btn.addEventListener("pointerdown", function(e){
+      var r = btn.getBoundingClientRect(), s = Math.max(r.width, r.height);
+      var rip = document.createElement("span");
+      rip.className = "ripple";
+      rip.style.width = rip.style.height = s + "px";
+      rip.style.left = (e.clientX - r.left - s/2) + "px";
+      rip.style.top = (e.clientY - r.top - s/2) + "px";
+      btn.appendChild(rip);
+      setTimeout(function(){ rip.remove(); }, 700);
+    });
+  });
+
+  if (reduced || typeof gsap === "undefined") {
+    skeleton.classList.add("done");
+    curtain.style.display = "none";
+    document.querySelectorAll(".reveal,.hero h1 .word,.capitulo").forEach(function(el){
+      el.style.opacity = 1; el.style.transform = "none"; el.style.position = "relative";
+    });
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Lenis: rolagem suave sincronizada ao GSAP (aprendizado dos reels) */
+  var lenis = null;
+  if (typeof Lenis !== "undefined") {
+    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var alvo = document.querySelector(a.getAttribute("href"));
+      if (!alvo) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(alvo, { offset: -70 }); else alvo.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  /* entrada: skeleton sai, cortina sobe, título em split reveal com anticipation + stagger */
+  var intro = gsap.timeline({ defaults: { ease: "power4.out" } });
+  intro
+    .to({}, { duration: .85 })
+    .add(function(){ skeleton.classList.add("done"); })
+    .to(curtain, { yPercent: -100, duration: .9, ease: "power4.inOut" }, "<.15")
+    .to(".hero h1 .word", {
+        y: 0, duration: 1.05, stagger: .13,
+        ease: "back.out(1.4)" /* anticipation + assentamento com follow-through */
+      }, "-=.45")
+    .from(".hero .eyebrow", { y: 24, opacity: 0, duration: .7 }, "-=.8")
+    .from(".hero .lead, .hero-ctas", { y: 34, opacity: 0, duration: .8, stagger: .12 }, "-=.55")
+    .from(".hero-media .phone", { y: 90, rotate: 4, opacity: 0, duration: 1.15, ease: "power3.out" }, "-=.9")
+    .from(".hero-media .chip", { y: 26, opacity: 0, scale: .92, duration: .7, ease: "back.out(2)" }, "-=.5")
+    .from("nav", { y: -30, opacity: 0, duration: .7 }, "-=.6");
+
+  /* parallax do hero no scroll */
+  gsap.to(".hero-media .phone", {
+    y: -70, rotate: -2, ease: "none",
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+  });
+  gsap.to(".hero-grid > div:first-child", {
+    y: 60, opacity: .25, ease: "none",
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+  });
+
+  /* tilt 3D no celular do hero (hover de conteúdo, sem seguir o mouse pela tela) */
+  var phone = document.querySelector(".hero-media .phone");
+  var media = document.querySelector(".hero-media");
+  media.addEventListener("pointermove", function(e){
+    var r = media.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - .5;
+    var y = (e.clientY - r.top) / r.height - .5;
+    gsap.to(phone, { rotateY: x * 10, rotateX: -y * 8, duration: .6, ease: "power3.out" });
+  });
+  media.addEventListener("pointerleave", function(){
+    gsap.to(phone, { rotateY: 0, rotateX: 0, duration: .9, ease: "elastic.out(1,.55)" });
+  });
+
+  /* botões magnéticos */
+  document.querySelectorAll(".magnetic").forEach(function(el){
+    el.addEventListener("pointermove", function(e){
+      var r = el.getBoundingClientRect();
+      gsap.to(el, { x: (e.clientX - r.left - r.width/2) * .28, y: (e.clientY - r.top - r.height/2) * .28, duration: .4, ease: "power3.out" });
+    });
+    el.addEventListener("pointerleave", function(){
+      gsap.to(el, { x: 0, y: 0, duration: .7, ease: "elastic.out(1,.45)" });
+    });
+  });
+
+  /* partículas canvas no hero (pausa fora da tela) */
+  var cv = document.getElementById("particles"), ctx = cv.getContext("2d");
+  var W, H, parts = [], rodando = true;
+  function dimensiona(){
+    W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight;
+    parts = Array.from({ length: Math.min(70, W / 18) }, function(){
+      return { x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.8+.5,
+               vx: (Math.random()-.5)*.22, vy: -Math.random()*.35-.08, a: Math.random()*.55+.15 };
+    });
+  }
+  dimensiona(); window.addEventListener("resize", dimensiona);
+  new IntersectionObserver(function(en){ rodando = en[0].isIntersecting; }).observe(cv);
+  (function loop(){
+    requestAnimationFrame(loop);
+    if (!rodando) return;
+    ctx.clearRect(0, 0, W, H);
+    parts.forEach(function(p){
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -4) { p.y = H + 4; p.x = Math.random()*W; }
+      if (p.x < -4) p.x = W + 4; if (p.x > W + 4) p.x = -4;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = "rgba(255,160,60," + p.a + ")"; ctx.fill();
+    });
+  })();
+
+  /* JORNADA scroll-driven: pin + scrub, celular avança/gira, luz manhã->noite, capítulos trocam */
+  var caps = gsap.utils.toArray(".capitulo");
+  var jornadaTl = gsap.timeline({
+    scrollTrigger: { trigger: ".jornada", start: "top top", end: "+=220%", scrub: 1, pin: true, anticipatePin: 1 }
+  });
+  jornadaTl
+    .fromTo("#jornadaImg", { y: 120, rotate: 5, scale: .94 }, { y: -40, rotate: -3, scale: 1.03, ease: "none", duration: 3 }, 0)
+    .fromTo("#jornadaLuz", { opacity: 0 }, { opacity: 1, ease: "none", duration: 1.2 }, 0)
+    .to("#jornadaLuz", { opacity: .12, ease: "none", duration: 1.4 }, 1.6)
+    .fromTo("#jornadaBarra", { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 3 }, 0);
+  caps.forEach(function(cap, i){
+    var t = i * 1.0;
+    jornadaTl.to(cap, { opacity: 1, y: 0, duration: .32, ease: "power3.out" }, t + .14);
+    if (i < caps.length - 1) jornadaTl.to(cap, { opacity: 0, y: -26, duration: .3, ease: "power3.in" }, t + .66);
+  });
+
+  /* card stack: carta anterior encolhe e escurece quando a próxima cobre (scrub) */
+  gsap.utils.toArray(".stack-card").forEach(function(card, i, cards){
+    if (i === cards.length - 1) return;
+    gsap.to(card, {
+      scale: .93, filter: "brightness(.55)", ease: "none",
+      scrollTrigger: { trigger: cards[i+1], start: "top bottom", end: "top top+=120", scrub: true }
+    });
+  });
+
+  /* reveals com stagger por grupo */
+  gsap.utils.toArray(".reveal").forEach(function(el){
+    gsap.to(el, { opacity: 1, y: 0, duration: .95, ease: "power3.out",
+      scrollTrigger: { trigger: el, start: "top 86%" } });
+  });
+  gsap.from(".passo", {
+    y: 64, opacity: 0, duration: .9, stagger: .13, ease: "back.out(1.5)",
+    scrollTrigger: { trigger: ".passos", start: "top 82%" }
+  });
+
+  /* scramble no título do processo */
+  var scr = document.querySelector(".scramble");
+  ScrollTrigger.create({
+    trigger: scr, start: "top 85%", once: true,
+    onEnter: function(){
+      var final = scr.dataset.text, chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&@$", frame = 0;
+      var iv = setInterval(function(){
+        frame++;
+        scr.textContent = final.split("").map(function(c, i){
+          if (c === " ") return " ";
+          return i < frame / 2 ? c : chars[Math.floor(Math.random() * chars.length)];
+        }).join("");
+        if (frame / 2 >= final.length) { scr.textContent = final; clearInterval(iv); }
+      }, 42);
+    }
+  });
+
+  /* wordmark do footer sobe com scrub */
+  gsap.from(".wordmark", { yPercent: 42, opacity: .2, ease: "none",
+    scrollTrigger: { trigger: "footer", start: "top bottom", end: "bottom bottom", scrub: true } });
+
+  window.addEventListener("load", function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>
